@@ -19,6 +19,7 @@
   </div>
   <nav class="tabs" id="tabs">
     <button data-view="all" class="on">Catálogo</button>
+    <button data-view="es">Cine español</button>
     <button data-view="new">Novedades</button>
     <button data-view="list">Mi lista <span id="listCount"></span></button>
     <button id="openSettings" class="ghost" title="Elegir mis plataformas">⚙ Mis plataformas</button>
@@ -27,6 +28,11 @@
 
 <section class="filters" id="filters">
   <div class="row">
+    <div class="seg" id="fEs" hidden>
+      <button data-v="" class="on">Toda la producción española</button>
+      <button data-v="solo">Solo España</button>
+      <button data-v="co">Coproducciones</button>
+    </div>
     <div class="seg" id="fType">
       <button data-v="" class="on">Todo</button>
       <button data-v="m">Películas</button>
