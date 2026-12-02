@@ -173,6 +173,9 @@ def fetch_title(kind, tmdb_id, providers_meta):
     title_key = "title" if kind == "movie" else "name"
     title_mx = mx.get(title_key) or d.get(title_key) or ""
     title_es = es.get(title_key) or title_mx
+    latin = lambda x: bool(x) and any(ch.isalpha() and ch.isascii() or "\u00c0" <= ch <= "\u00ff" for ch in x)
+    if not latin(title_mx):  # sin traducción mexicana TMDB devuelve el original (p. ej. en chino)
+        title_mx = title_es if latin(title_es) else (d.get("original_title") or d.get("original_name") or title_mx)
     overview = mx.get("overview") or es.get("overview") or d.get("overview") or ""
 
     if kind == "movie":
