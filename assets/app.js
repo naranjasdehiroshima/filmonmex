@@ -1,4 +1,4 @@
-/* Filmin ES → MX · catálogo personal
+/* FilmonMex · catálogo personal
  * Lee data/catalog.json (y data/synopses.json en segundo plano) y lo pinta.
  */
 (() => {
