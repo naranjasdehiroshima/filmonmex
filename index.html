@@ -18,10 +18,12 @@
     <input id="q" type="search" placeholder="Buscar título, título original o dirección…" autocomplete="off">
   </div>
   <nav class="tabs" id="tabs">
-    <button data-view="all" class="on">Catálogo</button>
+    <button data-view="home" class="on">Portada</button>
+    <button data-view="all">Catálogo</button>
     <button data-view="es">Cine español</button>
     <button data-view="new">Novedades</button>
     <button data-view="list">Mi lista <span id="listCount"></span></button>
+    <button id="titleMode" class="ghost" title="Cambiar entre títulos de España y de México">Títulos: España</button>
     <button id="openSettings" class="ghost" title="Elegir mis plataformas">⚙ Mis plataformas</button>
   </nav>
 </header>
@@ -52,8 +54,8 @@
     <select id="fLang"><option value="">Todos los idiomas</option></select>
     <select id="fDecade"><option value="">Todas las épocas</option></select>
     <select id="fSort">
-      <option value="pop">Más populares</option>
       <option value="new">Recién llegados a Filmin</option>
+      <option value="pop">Más populares</option>
       <option value="yd">Año ↓</option>
       <option value="ya">Año ↑</option>
       <option value="az">Título A–Z</option>
@@ -65,6 +67,7 @@
 </section>
 
 <main>
+  <div id="home"></div>
   <p class="count" id="count">Cargando catálogo…</p>
   <div class="grid" id="grid"></div>
   <div id="sentinel"></div>
