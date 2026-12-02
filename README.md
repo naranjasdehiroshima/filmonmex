@@ -1,4 +1,4 @@
-# Filmin ES → MX
+# FilmonMex
 
 Web personal que reproduce el catálogo de **Filmin España** y, para cada título, te dice
 **en qué plataforma de México está**: suscripción, gratis, con anuncios, renta o compra.
@@ -20,14 +20,14 @@ nunca llega al navegador.
 1. **Clave de TMDB (gratis).** Crea una cuenta en themoviedb.org y ve a
    *Ajustes → API → Crear → Developer*. Copia la **API Key (v3)** o el **API Read Access Token**;
    el script acepta cualquiera de las dos.
-2. **Repositorio.** Crea un repo (por ejemplo `filmin-mx`) y sube todo el contenido de esta carpeta,
+2. **Repositorio.** Crea un repo (llamado `filmonmex`) y sube todo el contenido de esta carpeta,
    incluida la carpeta oculta `.github`.
 3. **Secreto.** En el repo ve a *Settings → Secrets and variables → Actions → New repository secret*.
    Nómbralo `TMDB_API_KEY` y pega tu clave.
 4. **Primera carga.** Ve a *Actions → Actualizar catálogo → Run workflow*. La primera vez tarda
    entre 5 y 15 minutos, según el tamaño del catálogo.
 5. **Pages.** Ve a *Settings → Pages → Deploy from a branch → main / (root)*.
-   Tu web queda en `https://<usuario>.github.io/filmin-mx/`.
+   Tu web queda en `https://<usuario>.github.io/filmonmex/`.
 
 Para probar en local:
 
