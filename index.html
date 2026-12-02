@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Filmin ES → MX · ¿Dónde lo veo en México?</title>
+<link rel="preconnect" href="https://image.tmdb.org">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Filmin ES <span class="arrow">→</span> MX</h1>
+    <p class="sub">El catálogo de Filmin España y dónde ver cada título en México</p>
+  </div>
+  <div class="searchwrap">
+    <input id="q" type="search" placeholder="Buscar título, título original o dirección…" autocomplete="off">
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-view="all" class="on">Catálogo</button>
+    <button data-view="new">Novedades</button>
+    <button data-view="list">Mi lista <span id="listCount"></span></button>
+    <button id="openSettings" class="ghost" title="Elegir mis plataformas">⚙ Mis plataformas</button>
+  </nav>
+</header>
+
+<section class="filters" id="filters">
+  <div class="row">
+    <div class="seg" id="fType">
+      <button data-v="" class="on">Todo</button>
+      <button data-v="m">Películas</button>
+      <button data-v="t">Series</button>
+    </div>
+    <select id="fAvail" title="Disponibilidad en México">
+      <option value="">En México: todo</option>
+      <option value="any">En alguna plataforma de México</option>
+      <option value="s">Por suscripción</option>
+      <option value="f">Gratis (con o sin anuncios)</option>
+      <option value="rb">Renta o compra digital</option>
+      <option value="mine">En mis plataformas</option>
+      <option value="none">No disponible en México</option>
+    </select>
+    <select id="fGenre"><option value="">Todos los géneros</option></select>
+    <select id="fCountry"><option value="">Todos los países</option></select>
+    <select id="fLang"><option value="">Todos los idiomas</option></select>
+    <select id="fDecade"><option value="">Todas las épocas</option></select>
+    <select id="fSort">
+      <option value="pop">Más populares</option>
+      <option value="new">Recién llegados a Filmin</option>
+      <option value="yd">Año ↓</option>
+      <option value="ya">Año ↑</option>
+      <option value="az">Título A–Z</option>
+      <option value="vote">Mejor valorados</option>
+    </select>
+    <button id="reset" class="ghost">Limpiar</button>
+  </div>
+  <div class="chips" id="fProv" aria-label="Plataformas en México"></div>
+</section>
+
+<main>
+  <p class="count" id="count">Cargando catálogo…</p>
+  <div class="grid" id="grid"></div>
+  <div id="sentinel"></div>
+</main>
+
+<footer class="foot">
+  <p>Uso personal. Sin relación con Filmin, TMDB ni JustWatch.</p>
+  <p class="attr">
+    <a class="tmdb" href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>
+    Este producto usa la API de TMDB, pero TMDB no lo respalda ni lo certifica.
+    Datos de disponibilidad: <a href="https://www.justwatch.com/mx" target="_blank" rel="noopener">JustWatch</a>.
+  </p>
+  <p id="updated"></p>
+</footer>
+
+<dialog id="modal">
+  <button class="close" id="closeModal" aria-label="Cerrar">×</button>
+  <div id="detail"></div>
+</dialog>
+
+<dialog id="settings">
+  <button class="close" id="closeSettings" aria-label="Cerrar">×</button>
+  <h2>Mis plataformas en México</h2>
+  <p class="hint">Marca las que tienes contratadas. Se guarda solo en este navegador y activa el filtro «En mis plataformas».</p>
+  <div id="myProvs" class="mylist"></div>
+</dialog>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
